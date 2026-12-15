@@ -19,11 +19,12 @@
     <properties>
         <java.version>17</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-
         <spring-cloud.version>2025.0.0</spring-cloud.version>
         <logstash-logback.version>8.1</logstash-logback.version>
-        <skip.unit.tests>true</skip.unit.tests>
-        <skipTests>true</skipTests>
+
+        <sonar.organization>krasimirkolchev</sonar.organization>
+        <sonar.projectKey>KrasimirKolchev_discovery-service</sonar.projectKey>
+        <sonar.projectName>discovery-service</sonar.projectName>
     </properties>
 
     <dependencyManagement>
@@ -87,7 +88,7 @@
                         <image>eclipse-temurin:17-jre-jammy</image>
                     </from>
                     <to>
-                        <image>krasimirkolchev/${project.artifactId}</image>
+                        <image>docker.io/krasimirkolchev/${project.artifactId}</image>
                     </to>
                     <container>
                         <jvmFlags>
@@ -98,6 +99,13 @@
                     </container>
                 </configuration>
             </plugin>
+
+            <plugin>
+                <groupId>org.sonarsource.scanner.maven</groupId>
+                <artifactId>sonar-maven-plugin</artifactId>
+                <version>5.5.0.6356</version>
+            </plugin>
+
         </plugins>
     </build>
 
